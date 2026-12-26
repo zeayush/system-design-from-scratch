@@ -22,3 +22,9 @@
 [submodule "2.10-Leaderboard/leaderboard-go"]
 	path = 2.10-Leaderboard/leaderboard-go
 	url = https://github.com/zeayush/leaderboard-go
+[submodule "1.10-Notification-System/notification-system-go"]
+	path = 1.10-Notification-System/notification-system-go
+	url = https://github.com/zeayush/notification-system-go
+[submodule "2.7-Hotel-Reservation/hotel-reservation-go"]
+	path = 2.7-Hotel-Reservation/hotel-reservation-go
+	url = https://github.com/zeayush/hotel-reservation-go
