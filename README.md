@@ -131,6 +131,16 @@ Full service in Go: random 6-character Base-62 short codes, consistent-hash data
 
 ---
 
+### Book 1 · Ch. 10 — Notification System · [`notification-system-go`](https://github.com/zeayush/notification-system-go)
+
+Multi-channel notification service in Go: push, email and SMS behind one API, with idempotent sends, retries, broadcasts, user preferences, versioned templates, delivery tracking, and a Go SDK. Postgres is the source of truth; Redis only holds the queue and can be wiped mid-broadcast without losing a message.
+
+**Key ideas implemented:** delivery IDs enqueued only after the Postgres commit, with a sweeper that re-queues anything Redis lost, conditional claims with a 60 s lease and a fencing token, separate high-priority and bulk streams and worker pools so a one-time password never queues behind a broadcast, a circuit breaker per SMS provider with failover inside the same attempt. Delivery is at least once, not exactly once.
+
+Benchmarks on an M1 laptop with simulated providers: accept-to-provider p99 for a high-priority email was 55.9ms idle and 74.7ms during a 200K-delivery broadcast. Deleting Redis in the middle of a 400K-delivery broadcast left 0 missing and 0 duplicates.
+
+---
+
 ### Book 1 · Ch. 13 — Search Autocomplete · [`autocomplete-rs`](https://github.com/zeayush/autocomplete-rs)
 
 Autocomplete engine in Rust: radix trie over bytes, top-K by frequency with a bounded min-heap, Levenshtein typo tolerance to 2 edits, multi-tenant namespaces, RocksDB persistence behind a write-behind batcher, served over axum.
@@ -138,6 +148,18 @@ Autocomplete engine in Rust: radix trie over bytes, top-K by frequency with a bo
 **Key ideas implemented:** edge split/merge so no non-terminal node keeps a single child, `max_subtree_freq` cached per node so top-K skips any subtree that cannot beat the heap cutoff, one Levenshtein DP row carried down the walk and abandoned as soon as its minimum exceeds the budget (Hanov's method), writes queryable immediately from the in-memory trie while a background task coalesces up to 1000 ops or 50ms into one RocksDB `WriteBatch`.
 
 Benchmarks on a 100K-term corpus: prefix search 270ns–16µs depending on prefix length, fuzzy search 326µs at budget 1 and 4.13ms at budget 2. The last is just under the 5ms target, which is why the HTTP layer caps `typo` at 2.
+
+---
+
+### Book 2 · Ch. 7 — Hotel Reservation System · [`hotel-reservation-go`](https://github.com/zeayush/hotel-reservation-go)
+
+Hotel booking backend in Go that never sells a night past its capacity, with or without Redis. Covers 10-minute holds, refund policies, a waitlist, configurable overbooking, per-date rates, an availability cache kept in sync by Debezium, and sharding by hotel. Payments use a fake provider behind an interface.
+
+**Key ideas implemented:** a version check on every write plus a Postgres `CHECK` constraint, so the Redis lock only queues guests and losing it is safe, one Lua script that locks every night of a stay or none, the reservation inserted before the inventory check so a racing retry gets the original back, the shard carried in every ID so routing needs no lookup table, guest messages sent through notification-system-go (integrates Vol. 1 Ch. 10).
+
+Benchmarks on an M1 laptop, 500 simultaneous requests for 10 rooms: exactly 10 sold in every run. p99 was 2.21s with the Redis lock and 306ms on optimistic locking alone, because with the lock every guest queues, even those who will find the room gone.
+
+---
 
 ### Book 2 · Ch. 10 — Real-time Gaming Leaderboard · [`leaderboard-go`](https://github.com/zeayush/leaderboard-go)
 
