@@ -64,7 +64,7 @@ git submodule update --init --recursive
 | [`1.7-Unique-ID-Generator`](1.7-Unique-ID-Generator/) | Ch. 7 — Unique ID Generator | [uid-generator-go](https://github.com/zeayush/uid-generator-go) · [uid-generator-rs](https://github.com/zeayush/uid-generator-rs) | Go · Rust | ✅ |
 | [`1.8-URL-Shortener`](1.8-URL-Shortener/) | Ch. 8 — URL Shortener | [url-shortener-go](https://github.com/zeayush/url-shortener-go) | Go | ✅ |
 | `1.9-Web-Crawler` | Ch. 9 — Web Crawler | — | — | 🔜 |
-| `1.10-Notification-System` | Ch. 10 — Notification System | — | — | 🔜 |
+| [`1.10-Notification-System`](1.10-Notification-System/) | Ch. 10 — Notification System | [notification-system-go](https://github.com/zeayush/notification-system-go) | Go | ✅ |
 | `1.11-News-Feed` | Ch. 11 — News Feed System | — | — | 🔜 |
 | `1.12-Chat-System` | Ch. 12 — Chat System | — | — | 🔜 |
 | [`1.13-Search-Autocomplete`](1.13-Search-Autocomplete/) | Ch. 13 — Search Autocomplete | [autocomplete-rs](https://github.com/zeayush/autocomplete-rs) | Rust | ✅ |
@@ -85,7 +85,7 @@ git submodule update --init --recursive
 | `2.4-Message-Queue` | Ch. 4 — Distributed Message Queue | — | — | 🔜 |
 | `2.5-Metrics-Monitoring` | Ch. 5 — Metrics Monitoring & Alerting | — | — | 🔜 |
 | `2.6-Ad-Click-Aggregation` | Ch. 6 — Ad Click Event Aggregation | — | — | 🔜 |
-| `2.7-Hotel-Reservation` | Ch. 7 — Hotel Reservation System | — | — | 🔜 |
+| [`2.7-Hotel-Reservation`](2.7-Hotel-Reservation/) | Ch. 7 — Hotel Reservation System | [hotel-reservation-go](https://github.com/zeayush/hotel-reservation-go) | Go | ✅ |
 | `2.8-Email-Service` | Ch. 8 — Distributed Email Service | — | — | 🔜 |
 | `2.9-S3-Object-Storage` | Ch. 9 — S3-like Object Storage | — | — | 🔜 |
 | [`2.10-Leaderboard`](2.10-Leaderboard/) | Ch. 10 — Real-time Gaming Leaderboard | [leaderboard-go](https://github.com/zeayush/leaderboard-go) | Go | ✅ |
