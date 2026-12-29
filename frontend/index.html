@@ -165,6 +165,15 @@ td b{color:var(--chalk);font-weight:700}
 .note{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--c-34);letter-spacing:.03em}
 .hint{font-family:"Caveat",cursive;font-size:22px;color:var(--c-52)}
 
+/* ---------- 1.10 redacted panel ---------- */
+.nt-say{font-size:clamp(30px,4.4vw,46px);max-width:22ch}
+.nt-why{max-width:52ch;margin:14px 0 26px}
+.nt-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.nt-list li{display:flex;gap:14px;align-items:baseline;border:1.5px solid var(--c-18);border-radius:var(--hand);
+  padding:11px 16px;font-family:"JetBrains Mono",monospace;font-size:13px;line-height:1.8;color:var(--c-72)}
+.nt-list .chip{flex:none;min-width:52px;text-align:center}
+.redact{display:inline-block;height:1.05em;vertical-align:-.16em;background:var(--chalk);border-radius:3px 5px 2px 4px}
+
 .foot{padding:66px 0 110px;border-top:1.5px dashed var(--c-18);margin-top:70px}
 .roadmap{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .soon{font-family:"JetBrains Mono",monospace;font-size:11px;border:1.5px dashed var(--c-18);
@@ -203,15 +212,15 @@ a.link:hover{text-decoration-color:var(--chalk)}
 </svg>
 
 <nav class="rail" aria-label="Chapters">
-  <a href="#rate-limiter">1.4</a><a href="#hashing">1.5</a><a href="#uid">1.7</a><a href="#shortener">1.8</a><a href="#autocomplete">1.13</a><a href="#leaderboard">2.10</a>
+  <a href="#rate-limiter">1.4</a><a href="#hashing">1.5</a><a href="#uid">1.7</a><a href="#shortener">1.8</a><a href="#notifications">1.10</a><a href="#autocomplete">1.13</a><a href="#leaderboard">2.10</a>
 </nav>
 
 <header class="hero wrap">
   <div class="kicker">Alex Xu · System Design Interview · built from scratch</div>
   <h1>The <span class="u">Machine<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 C 60 4, 130 17, 205 8 S 288 6, 297 11" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" filter="url(#pencil)" opacity=".85"/><path d="M6 17 C 70 10, 140 20, 210 13 S 290 12, 295 15" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" filter="url(#pencil)" opacity=".4"/></svg></span><br>Room</h1>
-  <p class="lede">Six chapters, six working machines in Go and Rust. Every machine below is <em>live</em>: four run the real libraries compiled to WebAssembly in your tab, two talk to deployed services. Push them until they break.</p>
+  <p class="lede">Eight chapters built in Go and Rust, six of them <em>live</em> below: four run the real libraries compiled to WebAssembly in your tab, two talk to deployed services. Push them until they break.</p>
   <div class="meta">
-    <span class="tag">6 built · 19 queued</span><span class="tag">Go · Rust</span><span class="tag">benchmarks or it didn't happen</span>
+    <span class="tag">8 built · 17 queued</span><span class="tag">Go · Rust</span><span class="tag">benchmarks or it didn't happen</span>
   </div>
   <div class="cue">↓ &nbsp;SCROLL. START MASHING.</div>
 </header>
@@ -387,6 +396,32 @@ a.link:hover{text-decoration-color:var(--chalk)}
   </div>
 </section>
 
+<!-- ============ 1.10 NOTIFICATION SYSTEM (static: no demo, no backend) ============ -->
+<section class="panel wrap reveal" id="notifications">
+  <div class="slate">
+    <div class="head">
+      <span class="chapno">CH 1.10</span>
+      <h2>Notification System</h2>
+      <span class="stack">notification-system-go · Postgres + Redis Streams</span>
+    </div>
+    <div class="body">
+      <h3 class="nt-say">This panel is not displayed for privacy reasons.</h3>
+      <p class="nt-why">Yours. The demo needs your phone number, your email and permission to buzz you at 3 a.m., and you've only just met this website.</p>
+
+      <div class="stage">
+        <ul class="nt-list">
+          <li><span class="chip">SMS</span><span>Your code is <span class="redact" role="img" aria-label="redacted" style="width:6ch"></span>. Do not share it with <span class="redact" role="img" aria-label="redacted" style="width:8ch"></span>.</span></li>
+          <li><span class="chip">EMAIL</span><span>Dear <span class="redact" role="img" aria-label="redacted" style="width:5ch"></span>, about your 3 a.m. order of <span class="redact" role="img" aria-label="redacted" style="width:10ch"></span></span></li>
+          <li><span class="chip">PUSH</span><span><span class="redact" role="img" aria-label="redacted" style="width:4ch"></span> is typing… (since Tuesday)</span></li>
+        </ul>
+      </div>
+
+      <p class="note" style="margin-top:14px">Nothing is queued until Postgres commits, so losing Redis costs time, not messages · one-time passwords get their own streams and workers, so a broadcast can't hold them up · if the first SMS provider fails, the second is tried in the same attempt · delivery is at least once, not exactly once.</p>
+      <p class="note" style="margin-top:10px">The real thing runs on your laptop, with fake providers and nobody's phone number: <a class="link" href="https://github.com/zeayush/notification-system-go">notification-system-go</a></p>
+    </div>
+  </div>
+</section>
+
 <!-- ============ 1.13 SEARCH AUTOCOMPLETE ============ -->
 <section class="panel wrap reveal" id="autocomplete">
   <div class="slate">
@@ -497,13 +532,13 @@ a.link:hover{text-decoration-color:var(--chalk)}
 <!-- ============ FOOT ============ -->
 <footer class="wrap foot reveal">
   <h2 style="font-size:clamp(30px,5vw,52px)">Still on the bench</h2>
-  <p class="lede" style="font-size:18px;margin-top:14px">Twenty chapters left across both volumes. Key-value store is next off the pile.</p>
+  <p class="lede" style="font-size:18px;margin-top:14px">Seventeen chapters left across both volumes. Key-value store is next off the pile.</p>
   <div class="roadmap">
-    <span class="soon">1.6 Key-Value Store</span><span class="soon">1.9 Web Crawler</span><span class="soon">1.10 Notifications</span>
+    <span class="soon">1.6 Key-Value Store</span><span class="soon">1.9 Web Crawler</span>
     <span class="soon">1.11 News Feed</span><span class="soon">1.12 Chat</span>
     <span class="soon">1.14 YouTube</span><span class="soon">1.15 Google Drive</span><span class="soon">2.1 Proximity</span>
     <span class="soon">2.2 Nearby Friends</span><span class="soon">2.3 Google Maps</span><span class="soon">2.4 Message Queue</span><span class="soon">2.5 Metrics</span><span class="soon">2.6 Ad Click Agg</span>
-    <span class="soon">2.7 Hotel Reservation</span><span class="soon">2.8 Email</span><span class="soon">2.9 S3 Storage</span>
+    <span class="soon">2.8 Email</span><span class="soon">2.9 S3 Storage</span>
     <span class="soon">2.11 Payments</span><span class="soon">2.12 Digital Wallet</span><span class="soon">2.13 Stock Exchange</span>
   </div>
   <p style="margin-top:34px;color:var(--c-52)">Every machine here is a real repo with tests and benchmarks —
@@ -525,6 +560,7 @@ a.link:hover{text-decoration-color:var(--chalk)}
      1.5  consistent-hashing-go          → ringNew / Add / Remove / Get / …
      1.7  uid-generator-go/uid           → snowNext / snowBurst / ulidNew
      1.8  url-shortener-go               → HTTP, same-origin via /api/* proxy
+     1.10 notification-system-go         → nothing; the panel is static on purpose
      1.13 autocomplete-rs (wasm-rs/)     → query / fuzzy / stats
      2.10 leaderboard-go                 → HTTP + WebSocket, same-origin via /lb/*
 
@@ -651,7 +687,7 @@ var spy = new IntersectionObserver(function(es){
     if(e.isIntersecting) railLinks.forEach(function(a){ a.classList.toggle("on", a.getAttribute("href") === "#"+e.target.id); });
   });
 },{ threshold:.2, rootMargin:"-30% 0px -50% 0px" });
-["rate-limiter","hashing","uid","shortener","autocomplete","leaderboard"].forEach(function(id){ var el=document.getElementById(id); if(el) spy.observe(el); });
+["rate-limiter","hashing","uid","shortener","notifications","autocomplete","leaderboard"].forEach(function(id){ var el=document.getElementById(id); if(el) spy.observe(el); });
 
 /* Boot a panel the first time it comes near the viewport, so a visitor who
    never scrolls past the hero never downloads the wasm binary. */

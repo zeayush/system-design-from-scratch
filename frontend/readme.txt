@@ -2,7 +2,7 @@ SYSTEM DESIGN MACHINE ROOM — frontend
 =====================================
 
 A single-page, interactive showroom for the implementations in this repo. Each
-chapter is a panel you can operate, drawn in white pencil on pure black.
+chapter is a panel you can operate (bar 1.10, a static joke), drawn in white pencil on pure black.
 
 The page is driven by the real chapter libraries compiled to WebAssembly.
 There is no algorithm implementation in this directory -- wasm/ and wasm-rs/
@@ -13,6 +13,7 @@ and never modified.
   1.5  LIVE    ConsistentHashRing.Get() drives every arc and dot
   1.7  LIVE    Snowflake.NextID() / NewULID() generate every ID shown
   1.8  LIVE    url-shortener-go on Cloud Run, via the /api/* proxy
+  1.10 STATIC  no demo: a public form that texts or emails anyone is a spam tool
   1.13 LIVE    RadixTrie::prefix_search / fuzzy_search answer every keystroke,
                over 50,000 real English words with real web-corpus counts
   2.10 LIVE    leaderboard-go on Cloud Run, REST + WebSocket via the /lb/* proxy
